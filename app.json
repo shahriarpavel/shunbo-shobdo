@@ -1,22 +1,39 @@
 {
   "expo": {
-    "name": "shunbo-shobdo",
+    "name": "শুনবো শব্দ",
     "slug": "shunbo-shobdo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "শুনবো শব্দ অ্যাপটি শব্দ শনাক্ত করতে আপনার মাইক্রোফোন ব্যবহার করতে চায়।"
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "শুনবো শব্দ অ্যাপটি শব্দ শনাক্ত করতে আপনার মাইক্রোফোন ব্যবহার করতে চায়।"
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0A0E1A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.VIBRATE",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.shunboshobdo"
     },
     "web": {
       "favicon": "./assets/favicon.png"

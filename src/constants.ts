@@ -90,8 +90,18 @@ export const MODEL_CONFIG = {
   /** Number of output classes in YAMNet */
   NUM_CLASSES: 521,
 
-  /** Whether to use demo/simulation mode (no ML model required) */
-  USE_DEMO_MODE: true, // Set to false when real model is loaded
+  /**
+   * IMPORTANT: Demo mode allows testing the app UI and flow
+   * without needing the actual 5MB YAMNet model bundled.
+   *
+   * If true:
+   * - Will not load the heavy TFJS model
+   * - Will use fake confidence scores
+   * - Will cycle through random sounds for testing
+   *
+   * Set to `false` for production!
+   */
+  USE_DEMO_MODE: false,
 } as const;
 
 // ─── UI Configuration ──────────────────────────────────────────────────
